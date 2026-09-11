@@ -1,0 +1,87 @@
+/* MAUSAM - Responsive Design */
+
+/* Tablet */
+@media (min-width: 600px) {
+    :root {
+        --max-width: 540px;
+    }
+
+    .weather-temp {
+        font-size: 80px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .demo-panel {
+        width: 320px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 900px) {
+    :root {
+        --max-width: 420px;
+    }
+
+    body {
+        padding: 0;
+        min-height: 100vh;
+    }
+
+    .screen {
+        border-left: 1px solid rgba(255,255,255,0.05);
+        border-right: 1px solid rgba(255,255,255,0.05);
+        box-shadow: 0 0 60px rgba(0,0,0,0.3);
+    }
+
+    #app-shell {
+        border-radius: 0;
+    }
+
+    /* Phone-frame wrapper on very wide screens */
+    body::before {
+        content: '';
+        display: none;
+    }
+
+    .language-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+/* Large Desktop */
+@media (min-width: 1200px) {
+    :root {
+        --max-width: 400px;
+    }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High Contrast */
+@media (prefers-contrast: high) {
+    :root {
+        --color-card: rgba(0, 0, 0, 0.8);
+        --color-surface: rgba(0, 0, 0, 0.5);
+        --text-secondary: rgba(255, 255, 255, 0.9);
+        --text-muted: rgba(255, 255, 255, 0.8);
+    }
+}
+
+/* Dark mode override (already dark by default, but ensure OLED-friendly) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-gradient-start: #000a1a;
+        --bg-gradient-mid: #001a3a;
+        --bg-gradient-end: #002a5a;
+    }
+}

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1565C0">
+    <meta name="description" content="MAUSAM - Personalized Weather Experience by India Meteorological Department">
+    <title>MAUSAM - Personalized Weather</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/screens.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- SPLASH SCREEN -->
+    <div id="screen-splash" class="screen active">
+        <div class="splash-container">
+            <div class="splash-logo">
+                <div class="splash-icon">🌤️</div>
+                <h1 class="splash-title">MAUSAM</h1>
+                <p class="splash-subtitle" data-i18n="splash.subtitle">Personalized Weather Experience</p>
+            </div>
+            <div class="splash-loading">
+                <div class="splash-spinner"></div>
+            </div>
+            <div class="splash-footer">
+                <p data-i18n="splash.ministry">Ministry of Earth Sciences</p>
+                <p data-i18n="splash.imd">India Meteorological Department</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LANGUAGE SELECTION -->
+    <div id="screen-language" class="screen">
+        <div class="language-container">
+            <div class="language-header">
+                <div class="language-icon">🌐</div>
+                <h2 data-i18n="language.title">Choose Your Language</h2>
+                <p data-i18n="language.subtitle">आपकी भाषा चुनें</p>
+            </div>
+            <div class="language-grid" id="language-grid">
+                <!-- Populated by JS -->
+            </div>
+            <button class="btn-primary language-next" id="btn-language-next" style="display:none" data-i18n="language.continue">Continue →</button>
+        </div>
+    </div>
+
+    <!-- LOCATION SETUP -->
+    <div id="screen-location" class="screen">
+        <div class="location-container">
+            <div class="location-header">
+                <h2 data-i18n="location.title">Set Your Location</h2>
+                <p data-i18n="location.subtitle">Where you are & where it matters</p>
+            </div>
+            <div class="location-cards">
+                <div class="location-card current-location" id="current-location-card">
+                    <div class="location-card-icon">📍</div>
+                    <h3 data-i18n="location.current">Current Location</h3>
+                    <p class="location-card-desc" data-i18n="location.currentDesc">Where I am right now</p>
+                    <div class="location-select" id="current-location-select">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <div class="location-card important-location" id="important-location-card">
+                    <div class="location-card-icon">⭐</div>
+                    <h3 data-i18n="location.important">Important Location</h3>
+                    <p class="location-card-desc" data-i18n="location.importantDesc">Where it matters to me</p>
+                    <div class="location-select" id="important-location-select">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+            <button class="btn-primary" id="btn-location-done" data-i18n="location.start">Start Using MAUSAM →</button>
+        </div>
+    </div>
+
+    <!-- MAIN APP SHELL -->
+    <div id="app-shell" class="screen" style="display:none">
+        <!-- HEADER -->
+        <header class="app-header" id="app-header">
+            <button class="header-btn" id="btn-menu" aria-label="Menu">☰</button>
+            <div class="header-center">
+                <h1 class="header-title">MAUSAM</h1>
+                <div class="header-location" id="header-location">
+                    <span class="header-location-icon">📍</span>
+                    <span id="header-location-name">Bengaluru</span>
+                </div>
+                <div class="header-date" id="header-date"></div>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn" id="btn-search" aria-label="Search">🔍</button>
+                <button class="header-btn" id="btn-notifications" aria-label="Notifications">🔔</button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="app-content" id="app-content">
+            <!-- HOME SCREEN -->
+            <div id="screen-home" class="app-screen active">
+                <div class="home-cards" id="home-cards">
+                    <!-- Dynamically populated by homepageRenderer -->
+                </div>
+            </div>
+
+            <!-- FORECAST SCREEN -->
+            <div id="screen-forecast" class="app-screen">
+                <div class="forecast-container" id="forecast-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- MAPS SCREEN -->
+            <div id="screen-maps" class="app-screen">
+                <div class="maps-container" id="maps-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- ALERTS SCREEN -->
+            <div id="screen-alerts" class="app-screen">
+                <div class="alerts-container" id="alerts-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- MORE MENU SCREEN -->
+            <div id="screen-more" class="app-screen">
+                <div class="more-container" id="more-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <button class="nav-item active" data-screen="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label" data-i18n="nav.home">Home</span>
+            </button>
+            <button class="nav-item" data-screen="forecast">
+                <span class="nav-icon">🌦️</span>
+                <span class="nav-label" data-i18n="nav.forecast">Forecast</span>
+            </button>
+            <button class="nav-item" data-screen="maps">
+                <span class="nav-icon">🗺️</span>
+                <span class="nav-label" data-i18n="nav.maps">Maps</span>
+            </button>
+            <button class="nav-item" data-screen="alerts">
+                <span class="nav-icon">⚠️</span>
+                <span class="nav-label" data-i18n="nav.alerts">Alerts</span>
+            </button>
+            <button class="nav-item" data-screen="more">
+                <span class="nav-icon">☰</span>
+                <span class="nav-label" data-i18n="nav.more">More</span>
+            </button>
+        </nav>
+
+        <!-- DEMO MODE TOGGLE (for SIH judges) -->
+        <div class="demo-toggle" id="demo-toggle">
+            <button class="demo-toggle-btn" id="btn-demo-toggle" title="Demo Mode for SIH Judges">🎯 Demo</button>
+        </div>
+
+        <!-- DEMO PANEL -->
+        <div class="demo-panel" id="demo-panel" style="display:none">
+            <div class="demo-panel-header">
+                <h3>🎯 Demo Context Mode</h3>
+                <button class="demo-close" id="btn-demo-close">✕</button>
+            </div>
+            <div class="demo-panel-body">
+                <div class="demo-section">
+                    <h4>Time of Day</h4>
+                    <div class="demo-buttons" id="demo-time-buttons">
+                        <button class="demo-btn" data-time="morning">🌅 Morning</button>
+                        <button class="demo-btn active" data-time="afternoon">☀️ Afternoon</button>
+                        <button class="demo-btn" data-time="evening">🌆 Evening</button>
+                        <button class="demo-btn" data-time="night">🌙 Night</button>
+                    </div>
+                </div>
+                <div class="demo-section">
+                    <h4>Activity Context</h4>
+                    <div class="demo-buttons" id="demo-context-buttons">
+                        <button class="demo-btn active" data-context="general">👤 General</button>
+                        <button class="demo-btn" data-context="farm">🌱 Farm</button>
+                        <button class="demo-btn" data-context="marine">🌊 Marine</button>
+                        <button class="demo-btn" data-context="commute">🚗 Commute</button>
+                        <button class="demo-btn" data-context="outdoor">🏃 Outdoor</button>
+                        <button class="demo-btn" data-context="travel">✈️ Travel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OVERLAY SCREENS (slide over main app) -->
+    <div id="overlay-ask-mausam" class="overlay-screen" style="display:none">
+        <div class="ask-mausam-container" id="ask-mausam-container">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <div id="overlay-saved-locations" class="overlay-screen" style="display:none">
+        <div class="saved-locations-container" id="saved-locations-container">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <div id="overlay-settings" class="overlay-screen" style="display:none">
+        <div class="settings-container" id="settings-container">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <div id="overlay-accessibility" class="overlay-screen" style="display:none">
+        <div class="accessibility-container" id="accessibility-container">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <div id="overlay-about" class="overlay-screen" style="display:none">
+        <div class="about-container" id="about-container">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <div id="overlay-weather-details" class="overlay-screen" style="display:none">
+        <div class="weather-details-container" id="weather-details-container">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- NOTIFICATION PANEL -->
+    <div id="notification-panel" class="notification-panel" style="display:none">
+        <div class="notification-panel-header">
+            <h3 data-i18n="notifications.title">Notifications</h3>
+            <button class="notification-close" id="btn-notification-close">✕</button>
+        </div>
+        <div class="notification-list" id="notification-list">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- SEARCH PANEL -->
+    <div id="search-panel" class="search-panel" style="display:none">
+        <div class="search-header">
+            <button class="search-back" id="btn-search-back">←</button>
+            <input type="text" class="search-input" id="search-input" data-i18n-placeholder="search.placeholder" placeholder="Search location...">
+        </div>
+        <div class="search-results" id="search-results">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- SIDE MENU -->
+    <div id="side-menu" class="side-menu" style="display:none">
+        <div class="side-menu-overlay" id="side-menu-overlay"></div>
+        <div class="side-menu-content">
+            <div class="side-menu-header">
+                <div class="side-menu-logo">🌤️ MAUSAM</div>
+                <p class="side-menu-version">v2.0 Personalized</p>
+            </div>
+            <nav class="side-menu-nav">
+                <button class="side-menu-item" data-action="saved-locations">📍 Saved Locations</button>
+                <button class="side-menu-item" data-action="ask-mausam">🎙️ Ask MAUSAM</button>
+                <button class="side-menu-item" data-action="settings">⚙️ Settings</button>
+                <button class="side-menu-item" data-action="accessibility">♿ Accessibility</button>
+                <button class="side-menu-item" data-action="about">ℹ️ About MAUSAM</button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/data.js"></script>
+    <script src="js/languages.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/weatherService.js"></script>
+    <script src="js/contextEngine.js"></script>
+    <script src="js/personalization.js"></script>
+    <script src="js/homepageRenderer.js"></script>
+    <script src="js/voiceService.js"></script>
+    <script src="js/demoMode.js"></script>
+    <script src="js/askMausam.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
